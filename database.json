@@ -1,0 +1,312 @@
+{
+  "projects": [
+    {
+      "id": "proj-1",
+      "name": "Aether Fitness",
+      "description": "A customized client fitness log and community portal for personal trainers. Connects mobile and web workouts.",
+      "createdAt": "2026-02-15",
+      "clientName": "Aether Athletic Club",
+      "paidAmount": 5200,
+      "status": "active",
+      "uptime": 99.92,
+      "loadingSpeed": 280,
+      "healthScore": 96,
+      "lastChecked": "2026-06-11T22:30:00Z",
+      "techStack": "[\"React\",\"Express\",\"Firebase\",\"Tailwind CSS\"]"
+    },
+    {
+      "id": "proj-2",
+      "name": "Arcade Battlegrounds",
+      "description": "A real-time multiplayer arcade matchmaking canvas lobby and tournament scoreboard application.",
+      "createdAt": "2025-11-10",
+      "clientName": "Pixel Arcade Guild",
+      "paidAmount": 3800,
+      "status": "maintenance",
+      "uptime": 98.45,
+      "loadingSpeed": 890,
+      "healthScore": 72,
+      "lastChecked": "2026-06-11T22:30:00Z",
+      "techStack": "[\"Vite\",\"Socket.io\",\"NodeJS\",\"Redis\"]"
+    },
+    {
+      "id": "proj-3",
+      "name": "Nova SaaS CRM",
+      "description": "Customer pipeline automation and marketing email CRM template delivered to a logistics agency.",
+      "createdAt": "2026-04-01",
+      "clientName": "Nova Shipping Corp",
+      "paidAmount": 8400,
+      "status": "completed",
+      "uptime": 99.98,
+      "loadingSpeed": 190,
+      "healthScore": 99,
+      "lastChecked": "2026-06-11T22:30:00Z",
+      "techStack": "[\"Next.js\",\"PostgreSQL\",\"Tailwind CSS\",\"Resend API\"]"
+    },
+    {
+      "id": "proj-4",
+      "name": "Lingo Safari",
+      "description": "Kids interactive gamified language flashcards utilizing AI voice synthesis for speech analytics.",
+      "createdAt": "2026-01-05",
+      "clientName": "Safari Learning LLC",
+      "paidAmount": 4100,
+      "status": "paused",
+      "uptime": 100,
+      "loadingSpeed": 420,
+      "healthScore": 89,
+      "lastChecked": "2026-06-11T22:30:00Z",
+      "techStack": "[\"React\",\"Supabase\",\"HuggingFace API\",\"Web Audio\"]"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "sub-1",
+      "projectId": "proj-1",
+      "projectName": "Aether Fitness",
+      "name": "Firebase Spark Plus tier",
+      "cost": 25,
+      "billingCycle": "monthly",
+      "nextPaymentDate": "2026-06-18",
+      "category": "database",
+      "url": "https://console.firebase.google.com",
+      "status": "active"
+    },
+    {
+      "id": "sub-2",
+      "projectId": "proj-1",
+      "projectName": "Aether Fitness",
+      "name": "GoDaddy Premium Domain Name",
+      "cost": 15,
+      "billingCycle": "yearly",
+      "nextPaymentDate": "2027-02-15",
+      "category": "domain",
+      "url": "https://godaddy.com",
+      "status": "active"
+    },
+    {
+      "id": "sub-3",
+      "projectId": "proj-2",
+      "projectName": "Arcade Battlegrounds",
+      "name": "Heroku Server Dynos (Standard-2X)",
+      "cost": 50,
+      "billingCycle": "monthly",
+      "nextPaymentDate": "2026-06-14",
+      "category": "hosting",
+      "url": "https://heroku.com",
+      "status": "active"
+    },
+    {
+      "id": "sub-4",
+      "projectId": "proj-2",
+      "projectName": "Arcade Battlegrounds",
+      "name": "Upstash Redis Cloud managed database",
+      "cost": 19,
+      "billingCycle": "monthly",
+      "nextPaymentDate": "2026-06-25",
+      "category": "database",
+      "url": "https://upstash.com",
+      "status": "active"
+    },
+    {
+      "id": "sub-5",
+      "projectId": "proj-3",
+      "projectName": "Nova SaaS CRM",
+      "name": "Vercel Web Pro Hosting Plan",
+      "cost": 20,
+      "billingCycle": "monthly",
+      "nextPaymentDate": "2026-07-01",
+      "category": "hosting",
+      "url": "https://vercel.com",
+      "status": "active"
+    },
+    {
+      "id": "sub-6",
+      "projectId": "proj-3",
+      "projectName": "Nova SaaS CRM",
+      "name": "Supabase Dedicated db.m6 Instances",
+      "cost": 29,
+      "billingCycle": "monthly",
+      "nextPaymentDate": "2026-06-29",
+      "category": "database",
+      "url": "https://supabase.com",
+      "status": "active"
+    },
+    {
+      "id": "sub-7",
+      "projectId": "proj-3",
+      "projectName": "Nova SaaS CRM",
+      "name": "Resend Email Broadcast Limit Plan",
+      "cost": 19,
+      "billingCycle": "monthly",
+      "nextPaymentDate": "2026-06-20",
+      "category": "email",
+      "url": "https://resend.com",
+      "status": "active"
+    },
+    {
+      "id": "sub-8",
+      "projectId": "proj-4",
+      "projectName": "Lingo Safari",
+      "name": "OpenAI Token Subscription Allowance",
+      "cost": 45,
+      "billingCycle": "monthly",
+      "nextPaymentDate": "2026-06-15",
+      "category": "api",
+      "url": "https://openai.com",
+      "status": "active"
+    },
+    {
+      "id": "sub-9",
+      "projectId": "proj-4",
+      "projectName": "Lingo Safari",
+      "name": "Vercel Hobby Premium Domain Redirect",
+      "cost": 12,
+      "billingCycle": "yearly",
+      "nextPaymentDate": "2026-08-05",
+      "category": "domain",
+      "url": "https://vercel.com",
+      "status": "active"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "projectId": "proj-1",
+      "projectName": "Aether Fitness",
+      "title": "Configure Stripe webhook handler for billing syncing",
+      "status": "todo",
+      "priority": "medium",
+      "dueDate": "2026-06-25"
+    },
+    {
+      "id": "task-2",
+      "projectId": "proj-1",
+      "projectName": "Aether Fitness",
+      "title": "Refactor workout feed to paginate loading images",
+      "status": "in_progress",
+      "priority": "high",
+      "dueDate": "2026-06-16"
+    },
+    {
+      "id": "task-3",
+      "projectId": "proj-2",
+      "projectName": "Arcade Battlegrounds",
+      "title": "Introduce gzip compression to sockets for slower clients",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-06-15"
+    },
+    {
+      "id": "task-4",
+      "projectId": "proj-2",
+      "projectName": "Arcade Battlegrounds",
+      "title": "Audit Redis key expiration flags to purge stale rooms",
+      "status": "completed",
+      "priority": "medium",
+      "dueDate": "2026-06-10"
+    },
+    {
+      "id": "task-5",
+      "projectId": "proj-3",
+      "projectName": "Nova SaaS CRM",
+      "title": "Run database indices review on client interaction tables",
+      "status": "todo",
+      "priority": "low",
+      "dueDate": "2026-07-10"
+    },
+    {
+      "id": "task-6",
+      "projectId": "proj-4",
+      "projectName": "Lingo Safari",
+      "title": "Disable OpenAI endpoint triggers while application is suspended",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-06-14"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-1",
+      "name": "Advanced Machine Learning Specialization",
+      "provider": "Coursera",
+      "targetHours": 40,
+      "completedHours": 15,
+      "status": "active",
+      "createdAt": "2026-05-10"
+    },
+    {
+      "id": "course-2",
+      "name": "Full-Stack Web Development Boot Camp",
+      "provider": "Udemy",
+      "targetHours": 60,
+      "completedHours": 60,
+      "status": "completed",
+      "createdAt": "2026-01-20"
+    }
+  ],
+  "logs": [
+    {
+      "id": "log-1",
+      "date": "2026-06-12",
+      "targetId": "proj-1",
+      "targetType": "project",
+      "targetName": "Aether Fitness",
+      "hoursSpent": 2,
+      "summary": "Refactored workout feed to paginate images and tested Stripe checkout webhook",
+      "accomplishments": "[\"Added Pagination logic in the backend controller files\",\"Fixed metadata mapping inside standard webhook state parsers\",\"Created dynamic visual loaders matching standard Tailwind specs\"]",
+      "productivityRating": 5
+    },
+    {
+      "id": "log-2",
+      "date": "2026-06-11",
+      "targetId": "course-1",
+      "targetType": "course",
+      "targetName": "Advanced Machine Learning Specialization",
+      "hoursSpent": 3.5,
+      "summary": "Underwent neural network backpropagation equations and configured PyTorch playground matrices",
+      "accomplishments": "[\"Completed Backprop math calculations on whiteboard\",\"Successfully built a 3-layer neural network from scratch in tensor\",\"Aced Coursera intermediate week-3 assessment with full tier points\"]",
+      "productivityRating": 4
+    },
+    {
+      "id": "log-3",
+      "date": "2026-06-10",
+      "targetId": "proj-2",
+      "targetType": "project",
+      "targetName": "Arcade Battlegrounds",
+      "hoursSpent": 1.5,
+      "summary": "Audited Redis connection states and implemented room expiration triggers to prevent memory overflow",
+      "accomplishments": "[\"Wrote custom clean interval matching battle arena rooms\",\"Reduced CPU spiking by 15% during simulation matchmakers\"]",
+      "productivityRating": 4
+    }
+  ],
+  "reports": [
+    {
+      "id": "report-seed-001",
+      "createdAt": "2026-06-12",
+      "title": "Inaugural Portfolio Architecture & Billing Audit",
+      "content": "# Initial Portfolio Diagnostic Operations Report\n*Compiled by Freelance Office Diagnostics Office*\n\nWelcome to your local operations center. This comprehensive report is prepared by evaluating your active technological stack, server response times, billing cycles, and feature pipelines.\n\n---\n\n## 1. Financial Layout Analysis\nYour overall operational profit metrics show highly sustainable ratios, protected by low cloud server costs relative to client payment fees:\n\n*   **Total Logged Client Revenue Fees:** $21,500.00\n*   **Active Software Monthly Spending:** $181.00/mo ($2,172.00/yr)\n*   **Annual Combined Profit Margin:** ~89.8% (Net annual profit of $19,328.00)\n\n### Category Allotment Overview\n*   **Database Fees:** $73.00/mo\n*   **Hosting Plans:** $70.00/mo\n*   **SaaS Integration APIs:** $45.00/mo\n*   **Transactional Broadcast Email:** $19.00/mo\n\n---\n\n## 2. Infrastructure Health & Speed Diagnosis\nOur active ping monitors are tracking deployment performance against standard service latency markers:\n\n*   **High Performance Nodes**: Both **Nova SaaS CRM** and **Aether Fitness** are performing at excellent parameters and displaying 100% operational uptime bounds.\n*   **Severely Degraded (Arcade Battlegrounds)**: Uptime has fallen to **98.45%** with paint delay indexes reaching **890ms**. This slow rendering state triggers user exits on interactive lobbies.\n    *   *Pathway to fix*: Compress underlying game asset bundles, introduce Socket payload gzip headers, and verify Redis connection pools are not overflowing.\n\n---\n\n## 3. Subscription Leakage Warnings\n*   **Suspended Asset Drainage (Lingo Safari)**: This project phase is registered as **paused**, meaning client operations are suspended. However, an active recurring subscription for the OpenAI token quota ($45.00/mo) is still running in the background.\n    *   *Pathway to fix*: Switch the OpenAI tier to pay-as-you-go or suspend billing thresholds while operations are halted.",
+      "suggestedActions": "[{\"type\":\"improve\",\"project\":\"Arcade Battlegrounds\",\"description\":\"Compact web bundle payloads and compress socket buffers. Loading speed index is slow (890ms) – reduce below 400ms standard.\",\"targetDate\":\"2026-06-15\"},{\"type\":\"check\",\"project\":\"Lingo Safari\",\"description\":\"Project operations are paused, yet OpenAI subscription remains active. Identify if API endpoints can be dormant to avoid billing leakage.\",\"targetDate\":\"2026-06-14\"}]",
+      "totalRevenue": 21500,
+      "monthlyExpenses": 181,
+      "netProfitMargin": 89.8
+    },
+    {
+      "id": "report-programmatic-1781363935983",
+      "createdAt": "2026-06-13",
+      "title": "June Portfolio & Architecture Audit",
+      "content": "\n# Operational Diagnostic Ledger Report\n*Generated Programmatically (Local Active Relational Mode)*\n\nThis automated report provides a structural review of your freelance operations, server metrics, and financial layout based on the registered project profiles.\n\n---\n\n## 1. Financial Health & Spend Analytics\n*   **Total Logged Client Revenue:** $21,500\n*   **Active Software Spend Rate:** $209.25/mo ($2511.00/yr)\n*   **Net Projected Annual Profit Margin:** 88.3% ($18,989 net profit over year)\n\n### Spend Breakdown\n| Subscription | Expense | Period | Category | Status |\n|:---|:---|:---|:---|:---|\n| Firebase Spark Plus tier | $25 | monthly | database | active |\n| GoDaddy Premium Domain Name | $15 | yearly | domain | active |\n| Heroku Server Dynos (Standard-2X) | $50 | monthly | hosting | active |\n| Upstash Redis Cloud managed database | $19 | monthly | database | active |\n| Vercel Web Pro Hosting Plan | $20 | monthly | hosting | active |\n| Supabase Dedicated db.m6 Instances | $29 | monthly | database | active |\n| Resend Email Broadcast Limit Plan | $19 | monthly | email | active |\n| OpenAI Token Subscription Allowance | $45 | monthly | api | active |\n| Vercel Hobby Premium Domain Redirect | $12 | yearly | domain | active |\n\n---\n\n## 2. Infrastructure Health & Performance Auditing\nMonitoring active deployment configurations and loading speed indicators:\n\n*   **Arcade Battlegrounds**: Performance health stands at 72%. Slow paint index of 890ms.\n\n\n### Performance Core Directory\n| Project | Tech Stack | Health Score | Paint Time | Uptime | Status |\n|:---|:---|:---|:---|:---|:---|\n| Nova SaaS CRM | Next.js, PostgreSQL, Tailwind CSS, Resend API | 99% | 190ms | 99.98% | completed |\n| Aether Fitness | React, Express, Firebase, Tailwind CSS | 96% | 280ms | 99.92% | active |\n| Lingo Safari | React, Supabase, HuggingFace API, Web Audio | 89% | 420ms | 100% | paused |\n| Arcade Battlegrounds | Vite, Socket.io, NodeJS, Redis | 72% | 890ms | 98.45% | maintenance |\n\n---\n\n## 3. Subscription & Billing Vigilance\nReviewing upcoming recurring subscription costs:\n\n*   **Firebase Spark Plus tier** for *Aether Fitness*: Approaching renewal in 5 days ($25 due).\n*   **Heroku Server Dynos (Standard-2X)** for *Arcade Battlegrounds*: Approaching renewal in 1 days ($50 due).\n*   **Resend Email Broadcast Limit Plan** for *Nova SaaS CRM*: Approaching renewal in 7 days ($19 due).\n*   **OpenAI Token Subscription Allowance** for *Lingo Safari*: Approaching renewal in 2 days ($45 due).\n\n\n---\n\n## 4. Operational Checklist Recommendations\nBased on technology audits:\n1. **Infrastructure Consolidations**: Review subscriptions attached to inactive or completed projects to reduce monthly cash drains.\n2. **Compress Bundle Payloads**: For projects reporting elevated speed latencies, introduce asynchronous loading paradigms to reduce render margins below 400ms.\n3. **Task Alignment**: Clean backlog pipelines to preserve clean delivery scopes for client project files.\n      ",
+      "suggestedActions": "[{\"type\":\"check\",\"project\":\"Lingo Safari\",\"description\":\"Review service costs. Project status is paused, identify active subscriptions that can be suspended cleanly.\",\"targetDate\":\"2026-06-16\"},{\"type\":\"improve\",\"project\":\"Arcade Battlegrounds\",\"description\":\"Optimize bundling size & compress media assets. Loading speed index is slow (890ms).\",\"targetDate\":\"2026-06-20\"},{\"type\":\"maintain\",\"project\":\"Aether Fitness\",\"description\":\"Subscription renewal approaching for Firebase Spark Plus tier ($25/mo).\",\"targetDate\":\"2026-06-18\"},{\"type\":\"maintain\",\"project\":\"Arcade Battlegrounds\",\"description\":\"Subscription renewal approaching for Heroku Server Dynos (Standard-2X) ($50/mo).\",\"targetDate\":\"2026-06-14\"},{\"type\":\"maintain\",\"project\":\"Nova SaaS CRM\",\"description\":\"Subscription renewal approaching for Resend Email Broadcast Limit Plan ($19/mo).\",\"targetDate\":\"2026-06-20\"}]",
+      "totalRevenue": 21500,
+      "monthlyExpenses": 209.25,
+      "netProfitMargin": 88.32093023255814
+    }
+  ],
+  "users": [
+    {
+      "id": "user_3p5rx6esh",
+      "name": "Arnold Akandinda",
+      "email": "arnoldakandinda@gmail.com",
+      "password": "da73986d5ac1cbc374fdb8dd7025775eea59500b087f41b26f79fdf8e05fe386",
+      "createdAt": "2026-06-13T10:13:16.024Z"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Freelance Office",
+  "description": "A high-fidelity project and SaaS subscription billing manager designed for freelancers. Features active hosting expenses indicators, custom server pinger diagnostics, roadmap planning backlog lanes, and intelligent security audit reports generated on Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

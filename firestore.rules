@@ -1,0 +1,254 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Standard Globals & User Verification Checks
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && (request.auth.token.get('email_verified', true) == true);
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    // --- ENTITY SCHEMA VALIDATIONS (Anti-Update-Gap) ---
+    
+    function isValidProject(data) {
+      return data.id is string && data.id.size() <= 128
+          && data.ownerId == request.auth.uid
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+          && data.description is string && data.description.size() <= 500
+          && data.clientName is string && data.clientName.size() <= 100
+          && data.paidAmount is number && data.paidAmount >= 0
+          && data.createdAt is string && data.createdAt.size() <= 64
+          && data.status is string && data.status in ['active', 'completed', 'maintenance', 'paused']
+          && data.techStack is list && data.techStack.size() <= 15
+          && data.performance is map
+          && data.performance.uptime is number && data.performance.uptime >= 0 && data.performance.uptime <= 100
+          && data.performance.loadingSpeed is number && data.performance.loadingSpeed >= 0
+          && data.performance.healthScore is number && data.performance.healthScore >= 0 && data.performance.healthScore <= 100
+          && data.performance.lastChecked is string && data.performance.lastChecked.size() <= 64;
+    }
+
+    function isValidSubscription(data) {
+      return data.id is string && data.id.size() <= 128
+          && data.ownerId == request.auth.uid
+          && data.projectId is string && data.projectId.size() <= 128
+          && data.projectName is string && data.projectName.size() <= 100
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+          && data.cost is number && data.cost >= 0
+          && data.billingCycle is string && data.billingCycle in ['monthly', 'yearly']
+          && data.nextPaymentDate is string && data.nextPaymentDate.size() <= 64
+          && data.category is string && data.category in ['hosting', 'database', 'api', 'domain', 'email', 'other']
+          && (data.get('url', null) == null || (data.url is string && data.url.size() <= 300))
+          && data.status is string && data.status in ['active', 'canceled'];
+    }
+
+    function isValidTask(data) {
+      return data.id is string && data.id.size() <= 128
+          && data.ownerId == request.auth.uid
+          && data.projectId is string && data.projectId.size() <= 128
+          && data.projectName is string && data.projectName.size() <= 100
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+          && data.status is string && data.status in ['todo', 'in_progress', 'completed']
+          && data.priority is string && data.priority in ['low', 'medium', 'high']
+          && data.dueDate is string && data.dueDate.size() <= 64;
+    }
+
+    function isValidReport(data) {
+      return data.id is string && data.id.size() <= 128
+          && data.ownerId == request.auth.uid
+          && data.createdAt is string && data.createdAt.size() <= 64
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+          && data.content is string && data.content.size() <= 100000
+          && data.suggestedActions is list && data.suggestedActions.size() <= 50
+          && data.financialSummary is map
+          && data.financialSummary.totalRevenue is number && data.financialSummary.totalRevenue >= 0
+          && data.financialSummary.monthlyExpenses is number && data.financialSummary.monthlyExpenses >= 0
+          && data.financialSummary.netProfitMargin is number;
+    }
+
+    function isValidCourse(data) {
+      return data.id is string && data.id.size() <= 128
+          && data.ownerId == request.auth.uid
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 200
+          && data.provider is string && data.provider.size() <= 100
+          && data.targetHours is number && data.targetHours >= 0
+          && data.completedHours is number && data.completedHours >= 0
+          && data.status is string && data.status in ['active', 'completed', 'paused']
+          && data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidProgressLog(data) {
+      return data.id is string && data.id.size() <= 128
+          && data.ownerId == request.auth.uid
+          && data.date is string && data.date.size() <= 64
+          && data.targetId is string && data.targetId.size() <= 128
+          && data.targetType is string && data.targetType in ['project', 'course']
+          && data.targetName is string && data.targetName.size() <= 200
+          && data.hoursSpent is number && data.hoursSpent >= 0
+          && data.summary is string && data.summary.size() <= 1000
+          && data.accomplishments is list && data.accomplishments.size() <= 50
+          && data.productivityRating is number && data.productivityRating >= 1 && data.productivityRating <= 5;
+    }
+
+    function belongsToCurrentUser(userId) {
+      return userId == request.auth.uid;
+    }
+
+    // --- RULES DEFINITIONS ---
+
+    // 1. Projects Collection
+    match /projects/{projectId} {
+      allow get: if isSignedIn() && belongsToCurrentUser(existing().ownerId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      
+      allow create: if isVerifiedUser() 
+                    && isValidId(projectId) 
+                    && isValidProject(incoming());
+                    
+      allow update: if isVerifiedUser() 
+                    && belongsToCurrentUser(existing().ownerId)
+                    && isValidProject(incoming())
+                    && incoming().ownerId == existing().ownerId
+                    && incoming().createdAt == existing().createdAt
+                    && (
+                      // Action Group A: Edit Performance Diagnostics (automated/triggered scan)
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['performance'])) ||
+                      // Action Group B: Update Project Metadata Info 
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'clientName', 'paidAmount', 'techStack', 'status']))
+                    );
+                    
+      allow delete: if isVerifiedUser() && belongsToCurrentUser(existing().ownerId);
+    }
+
+    // 2. Subscriptions Collection
+    match /subscriptions/{subscriptionId} {
+      allow get: if isSignedIn() && belongsToCurrentUser(existing().ownerId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+                    && isValidId(subscriptionId)
+                    && isValidSubscription(incoming())
+                    // Master Gate Relational Sync (verify parent project exists and is owned by currentUser)
+                    && exists(/databases/$(database)/documents/projects/$(incoming().projectId))
+                    && get(/databases/$(database)/documents/projects/$(incoming().projectId)).data.ownerId == request.auth.uid;
+
+      allow update: if isVerifiedUser()
+                    && belongsToCurrentUser(existing().ownerId)
+                    && isValidSubscription(incoming())
+                    && incoming().ownerId == existing().ownerId
+                    && incoming().projectId == existing().projectId
+                    && (
+                      // Action Group A: Toggle status (active or canceled loop)
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['status'])) ||
+                      // Action Group B: Core edits
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['name', 'cost', 'billingCycle', 'nextPaymentDate', 'category', 'url']))
+                    );
+
+      allow delete: if isVerifiedUser() && belongsToCurrentUser(existing().ownerId);
+    }
+
+    // 3. Roadmap Tasks/Milestones Collection
+    match /tasks/{taskId} {
+      allow get: if isSignedIn() && belongsToCurrentUser(existing().ownerId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+                    && isValidId(taskId)
+                    && isValidTask(incoming())
+                    // Master Gate Relational Sync
+                    && exists(/databases/$(database)/documents/projects/$(incoming().projectId))
+                    && get(/databases/$(database)/documents/projects/$(incoming().projectId)).data.ownerId == request.auth.uid;
+
+      allow update: if isVerifiedUser()
+                    && belongsToCurrentUser(existing().ownerId)
+                    && isValidTask(incoming())
+                    && incoming().ownerId == existing().ownerId
+                    && incoming().projectId == existing().projectId
+                    && (
+                      // Action Group A: Advance Kanban status lane
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['status'])) ||
+                      // Action Group B: Core edits
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['title', 'priority', 'dueDate']))
+                    );
+
+      allow delete: if isVerifiedUser() && belongsToCurrentUser(existing().ownerId);
+    }
+
+    // 4. Gemini Diagnostics Reports Collection
+    match /reports/{reportId} {
+      allow get: if isSignedIn() && belongsToCurrentUser(existing().ownerId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+                    && isValidId(reportId)
+                    && isValidReport(incoming());
+
+      allow delete: if isVerifiedUser() && belongsToCurrentUser(existing().ownerId);
+    }
+
+    // 5. Courses Learning Collection
+    match /courses/{courseId} {
+      allow get: if isSignedIn() && belongsToCurrentUser(existing().ownerId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+                    && isValidId(courseId)
+                    && isValidCourse(incoming());
+
+      allow update: if isVerifiedUser()
+                    && belongsToCurrentUser(existing().ownerId)
+                    && isValidCourse(incoming())
+                    && incoming().ownerId == existing().ownerId
+                    && incoming().createdAt == existing().createdAt
+                    && (
+                      // Action Group A: Toggle status or adjust hours
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'completedHours'])) ||
+                      // Action Group B: Edit metadata fields
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['name', 'provider', 'targetHours']))
+                    );
+
+      allow delete: if isVerifiedUser() && belongsToCurrentUser(existing().ownerId);
+    }
+
+    // 6. Progress Study/Work Logs Collection
+    match /logs/{logId} {
+      allow get: if isSignedIn() && belongsToCurrentUser(existing().ownerId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+                    && isValidId(logId)
+                    && isValidProgressLog(incoming());
+
+      allow update: if isVerifiedUser()
+                    && belongsToCurrentUser(existing().ownerId)
+                    && isValidProgressLog(incoming())
+                    && incoming().ownerId == existing().ownerId
+                    && incoming().targetId == existing().targetId
+                    && incoming().targetType == existing().targetType
+                    && (
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['date', 'targetName', 'hoursSpent', 'summary', 'accomplishments', 'productivityRating']))
+                    );
+
+      allow delete: if isVerifiedUser() && belongsToCurrentUser(existing().ownerId);
+    }
+  }
+}
